@@ -1,4 +1,4 @@
-# 从零部署业务 MCP
+# 业务 MCP 快速开始
 
 以下命令从 `business_demo/` 执行。构建机需要 Python 3.11+、uv，以及能读取业务表结构的 MySQL 账号。使用 Docker 部署时还需要 Docker 和 Compose。Docker 直接从同仓 `core/wren` 安装 Wren。
 
