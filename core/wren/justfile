@@ -1,0 +1,93 @@
+default:
+    @just --list
+
+# ─── Install (light) ──────────────────────────────────────────────
+# Uses the locked prebuilt wren-core-py wheel. No Rust toolchain required.
+# Dev tools come from uv's default dev dependency group.
+
+install:
+    uv sync
+
+install-all:
+    uv sync --all-extras
+
+install-extra extra:
+    #!/usr/bin/env bash
+    set -euo pipefail
+    if [ "{{ extra }}" = "mysql" ]; then
+        mysql_prefix=$(brew --prefix mysql-client 2>/dev/null || true)
+        if [ -n "$mysql_prefix" ]; then
+            export PKG_CONFIG_PATH="$mysql_prefix/lib/pkgconfig:${PKG_CONFIG_PATH:-}"
+        fi
+    fi
+    uv sync --extra {{ extra }}
+
+install-memory:
+    uv sync --extra memory
+
+dev:
+    uv run --no-sync wren
+
+test:
+    uv run --no-sync pytest tests/ -v
+
+test-unit:
+    # Run the whole tests/unit/ tree instead of filtering on `-m unit`: the
+    # marker is opt-in, so an unmarked file contributes nothing here and the
+    # recipe still exits 0. test_memory.py needs the `memory` extra and test_mcp_server.py
+    # needs `mcp`; both have dedicated jobs.
+    uv run --no-sync pytest tests/unit/ -v \
+        --ignore=tests/unit/test_memory.py \
+        --ignore=tests/unit/test_mcp_server.py
+
+test-datafusion:
+    uv run --no-sync pytest tests/connectors/test_datafusion.py -v -m datafusion
+
+test-duckdb:
+    uv run --no-sync pytest tests/connectors/test_duckdb.py -v -m duckdb
+
+test-postgres:
+    uv run --no-sync pytest tests/connectors/test_postgres.py -v -m postgres
+
+test-mysql:
+    uv run --no-sync pytest tests/connectors/test_mysql.py tests/connectors/test_mysql_connector.py -v -m mysql
+
+test-starrocks:
+    uv run --no-sync pytest tests/connectors/test_starrocks.py -v -m starrocks
+
+test-snowflake:
+    uv run --no-sync pytest tests/connectors/test_snowflake.py -v -m snowflake
+
+test-canner:
+    uv run --no-sync pytest tests/connectors/test_canner.py -v -m canner
+
+test-clickhouse:
+    uv run --no-sync pytest tests/connectors/test_clickhouse.py -v -m clickhouse
+
+test-trino:
+    uv run --no-sync pytest tests/connectors/test_trino.py -v -m trino
+
+test-connector marker:
+    uv run --no-sync pytest tests/connectors/ -v -m {{ marker }}
+
+test-memory:
+    uv run --no-sync pytest tests/unit/test_memory.py -v -m "not slow"
+
+# Slow memory tests (real model load / real LanceDB): cross-model vector-
+# compat, real-embedding integration. Not run by test-memory / test-unit.
+test-memory-slow:
+    uv run --no-sync pytest tests/unit/test_memory.py -v -m slow
+
+lint:
+    uv run --no-sync ruff format --check src/
+    uv run --no-sync ruff check src/
+
+format:
+    uv run --no-sync ruff format src/
+    uv run --no-sync ruff check --fix src/
+
+build:
+    uv build
+
+alias fmt := format
+alias install-dev := install

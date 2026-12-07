@@ -1,0 +1,13 @@
+[project]
+name = "wrenai-mcp"
+version = "0.1.0"
+requires-python = ">=3.11"
+dependencies = [
+    "wrenai[mcp,mysql]",
+]
+
+[project.optional-dependencies]
+memory = ["wrenai[memory-onnx]"]
+
+[tool.uv.sources]
+wrenai = { path = "../core/wren", editable = true }

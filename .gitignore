@@ -1,0 +1,85 @@
+# ---- IDE & editors ----
+.idea/
+.vscode/
+*.iml
+*.ipr
+*.iws
+*.swp
+*~
+.run/
+
+# ---- OS ----
+.DS_Store
+__MACOSX/
+
+# ---- Environment files (templates kept) ----
+**/.env
+**/.env.*
+!**/.env.example
+!**/.env.*.example
+
+# ---- Secrets / credentials ----
+*.pem
+*.pfx
+*.key
+
+# ---- Python ----
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+*.egg
+*.whl
+*.egg-info/
+.eggs/
+build/
+dist/
+.python-version
+.tox/
+.coverage
+.coverage.*
+htmlcov/
+.mypy_cache/
+.ruff_cache/
+.pytest_cache/
+.hypothesis/
+venv/
+.venv/
+
+# ---- Rust ----
+target/
+**/*.rs.bk
+*.pdb
+
+# ---- WebAssembly (wasm-pack) ----
+pkg/
+
+# ---- Node / TypeScript (skills, sdks, wasm consumers) ----
+node_modules/
+.pnp
+.pnp.js
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+*.tsbuildinfo
+
+# ---- SQLite (memory layer caches) ----
+*.sqlite
+*.sqlite3
+.wren/
+
+# 业务示例的本地连接、生成的 Context 和离线部署包
+/business_demo/business-db.yml
+/business_demo/context/
+/business_demo/wren-context.zip
+/business_demo/wren-deploy-*.zip
+/business_demo/*.tar
+/business_demo/*.tar.gz
+
+# ---- Local caches & temporary files ----
+local_cache/
+.tmp/
+.tmp
+
+# ---- Claude Code worktrees (local dev only) ----
+**/.claude/worktrees/

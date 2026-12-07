@@ -1,0 +1,9 @@
+**
+!business_demo/pyproject.toml
+!business_demo/uv.lock
+!core/wren/pyproject.toml
+!core/wren/README.md
+!core/wren/src/
+!core/wren/src/**
+**/__pycache__/
+**/*.pyc

@@ -1,0 +1,10 @@
+datasource: mysql
+host: localhost
+port: "3306"
+database: "omni-data"
+user: "ai_agent"
+password: '${WREN_DB_PASSWORD}'
+merchant_scope:
+  models:
+    daily_stat: owner_id
+    hourly_stat: owner_id

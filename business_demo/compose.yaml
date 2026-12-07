@@ -1,0 +1,28 @@
+services:
+  mcp:
+    image: wren-mcp:0.18.0-rich.6
+    restart: unless-stopped
+    env_file: .env
+    ports:
+      - "8080:8080"
+    volumes:
+      - type: bind
+        source: ./context
+        target: /project
+        read_only: true
+        bind:
+          create_host_path: false
+      - type: bind
+        source: ./business-db.yml
+        target: /config/business-db.yml
+        read_only: true
+        bind:
+          create_host_path: false
+      - profile:/home/wren/.wren
+      - memory:/project/.wren/memory
+      - embeddings:/home/wren/.cache/huggingface
+
+volumes:
+  profile:
+  memory:
+  embeddings:
