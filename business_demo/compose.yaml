@@ -1,6 +1,7 @@
 services:
   mcp:
-    image: wren-mcp:0.18.0-rich.6
+    image: wren-mcp0.18.0
+    pull_policy: never
     restart: unless-stopped
     env_file: .env
     ports:

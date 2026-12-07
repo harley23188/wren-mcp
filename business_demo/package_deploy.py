@@ -56,13 +56,18 @@ def deployment_name(compose, image_tar):
     image = yaml.safe_load(compose.read_text(encoding="utf-8"))["services"]["mcp"][
         "image"
     ]
+    # docker save 会把省略的标签写为 :latest。
+    image_name = image.rsplit("/", 1)[-1]
+    repo_tag = image if ":" in image_name else f"{image}:latest"
     with tarfile.open(image_tar) as tar:
         manifests = json.load(tar.extractfile("manifest.json"))
         for manifest in manifests:
-            if image in (manifest.get("RepoTags") or []):
+            if repo_tag in (manifest.get("RepoTags") or []):
                 config = json.load(tar.extractfile(manifest["Config"]))
-                tag = image.rsplit(":", 1)[-1]
-                return f"wren-deploy-{tag}-{config['os']}-{config['architecture']}.zip"
+                label = image_name.rsplit(":", 1)[-1]
+                return (
+                    f"wren-deploy-{label}-{config['os']}-{config['architecture']}.zip"
+                )
     raise ValueError(f"{image_tar.name} 中没有 compose.yaml 指定的镜像 {image}")
 
 

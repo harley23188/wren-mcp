@@ -20,4 +20,4 @@
 uv build --directory core/wren
 ```
 
-wheel 和源码包生成在 `core/wren/dist/`。修改包版本时更新 `core/wren/pyproject.toml` 并分别在 `core/wren`、`business_demo` 执行 `uv lock`。构建业务镜像时同步更新 Compose 镜像标签和部署示例。
+wheel 和源码包生成在 `core/wren/dist/`。修改包版本时更新 `core/wren/pyproject.toml` 并分别在 `core/wren`、`business_demo` 执行 `uv lock`。构建业务镜像时同步更新 Compose 中的镜像名和快速开始中的命令。

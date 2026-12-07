@@ -55,8 +55,8 @@ uv run --no-sync --env-file .env wren serve mcp --project context --transport ht
 
 | 镜像用途 | 在 `business_demo/` 执行 |
 | --- | --- |
-| 基础服务 | `docker build -f Dockerfile -t wren-mcp:0.18.0-rich.6 ..` |
-| 基础服务和向量 memory | `docker build --build-arg WITH_MEMORY=true -f Dockerfile -t wren-mcp:0.18.0-rich.6 ..` |
+| 基础服务 | `docker build -f Dockerfile -t wren-mcp0.18.0 ..` |
+| 基础服务和向量 memory | `docker build --build-arg WITH_MEMORY=true -f Dockerfile -t wren-mcp0.18.0 ..` |
 
 需要使用 PyPI 镜像源时，可添加 `--build-arg PYPI_INDEX=https://mirrors.aliyun.com/pypi/simple`。同机部署可直接使用生成的 `context/` 和镜像。在首次启动 Compose 前创建索引卷的挂载目录，因为容器以只读方式挂载 Context。跨机使用的 ZIP 已包含这个空目录。
 
@@ -67,13 +67,13 @@ mkdir -p context/.wren/memory
 跨机部署时，导出镜像，并选择下面一种打包方式。
 
 ```bash
-docker save -o wren-mcp-0.18.0-rich.6.tar wren-mcp:0.18.0-rich.6
+docker save -o wren-mcp0.18.0.tar wren-mcp0.18.0
 
 # 单独生成 wren-context.zip，配合镜像 tar 和 compose.yaml 传输
 uv run --no-sync python package_deploy.py
 
 # 或生成包含镜像、Context 和 compose.yaml 的完整部署包
-uv run --no-sync python package_deploy.py --image-tar wren-mcp-0.18.0-rich.6.tar
+uv run --no-sync python package_deploy.py --image-tar wren-mcp0.18.0.tar
 ```
 
 ## 4. 在服务器启动
@@ -82,7 +82,7 @@ uv run --no-sync python package_deploy.py --image-tar wren-mcp-0.18.0-rich.6.tar
 
 ```bash
 # 跨机部署时导入镜像
-docker load -i wren-mcp-0.18.0-rich.6.tar
+docker load -i wren-mcp0.18.0.tar
 
 docker compose run --rm mcp profile add business-db --from-file /config/business-db.yml
 # 确认 Connection validated 后启动
